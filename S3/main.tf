@@ -19,7 +19,6 @@ resource "aws_s3_bucket" "main" {
     Name        = "${var.bucket}-${var.Environment}"
     Environment = var.Environment
      }
-
 }
 
 terraform {
