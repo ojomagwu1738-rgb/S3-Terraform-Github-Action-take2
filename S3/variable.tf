@@ -13,7 +13,7 @@ variable "region" {
 variable "Environment" {
     type = string
     validation {
-        condition     = contains(["dev", "prod"], var.environment)
+        condition     = contains(["dev", "prod"], var.Environment)
         error_message = "environment must be either dev or pro."
   }
 }
