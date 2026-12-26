@@ -8,14 +8,14 @@ terraform {
 }
 
 provider "aws" {
-  region = var.region
+  region = "${var.region}-${var.Environment}"
 }
 
 resource "aws_s3_bucket" "main" {
-  bucket = var.bucket
+  bucket = "${var.bucket}-${var.Environment}"
 
   tags = {
-    Name        = var.bucket
+    Name        = "${var.bucket}-${var.Environment}"
     Environment = var.Environment
      }
 }
