@@ -33,7 +33,7 @@ jobs:
           terraform_version: 1.12.2
 
       - name: create a bucket
-        run: aws s3 mb s3://terraform-tfstate
+        run: aws s3 mb s3://oj-terraform-tfstate
 
       - name: Accessing backend and variables
         env:
