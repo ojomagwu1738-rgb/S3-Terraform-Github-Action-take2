@@ -34,6 +34,11 @@ jobs:
         with:
           terraform_version: 1.12.2
 
+      - name: Accessing backend
+        env:
+          BACKEND: ${{secrets.BACKEND_PROD}}
+        run: echo "$BACKEND" > backend-prod.tfbackend
+        
       - name: Terraform init
         run: terraform init -backend-config=backend-prod.tfbackend
 

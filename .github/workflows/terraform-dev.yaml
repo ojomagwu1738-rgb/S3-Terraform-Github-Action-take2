@@ -16,10 +16,10 @@ jobs:
         ports:
           - 4566:4566
     env:
-      AWS_ENDPOINT_URL: http://localhost:4566
-      AWS_ACCESS_KEY_ID: test
-      AWS_SECRET_ACCESS_KEY: test
-      AWS_REGION: us-east-1
+      AWS_ENDPOINT_URL: ${{secrets.AWS_ENDPOINT_URL}}
+      AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+      AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+      AWS_REGION: ${{secrets.AWS_REGION}}
     defaults:
       run:
         working-directory: S3
@@ -31,6 +31,11 @@ jobs:
         uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.12.2
+
+      - name: Accessing backend
+        env:
+          BACKEND: ${{secrets.BACKEND_DEV}}
+        run: echo "$BACKEND" > backend-dev.tfbackend
 
       - name: Terraform init
         run: terraform init -backend-config=backend-dev.tfbackend
