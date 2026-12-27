@@ -35,9 +35,11 @@ jobs:
       - name: create a bucket
         run: aws s3 mb s3://terraform-tfstate
 
-      - name: Accessing backend
+      - name: Accessing backend and variables
         env:
           BACKEND: ${{secrets.BACKEND_DEV}}
+          TFVARS: ${{secrets.TFVARS_DEV}}
+        run: echo "$BACKEND" > backend-dev.tfbackend
         run: echo "$BACKEND" > backend-dev.tfbackend
 
       - name: Terraform init
