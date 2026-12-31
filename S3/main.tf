@@ -9,7 +9,6 @@ terraform {
 
 provider "aws" {
   region = var.region
-  s3_use_path_style = true
 }
 
 resource "aws_s3_bucket" "main" {
@@ -26,4 +25,3 @@ terraform {
     
   }
 }
-#ignore 3

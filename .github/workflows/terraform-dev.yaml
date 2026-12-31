@@ -10,13 +10,7 @@ on:
 jobs:
   terraform:
     runs-on: ubuntu-latest
-    services:
-      floci:
-        image: floci/floci:latest
-        ports:
-          - 4566:4566
     env:
-      AWS_ENDPOINT_URL: ${{secrets.AWS_ENDPOINT_URL}}
       AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
       AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
       AWS_REGION: ${{secrets.AWS_REGION}}
@@ -31,9 +25,6 @@ jobs:
         uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.12.2
-
-      - name: create a bucket
-        run: aws s3 mb s3://oj-terraform-tfstate
 
       - name: Accessing backend and variables
         env:
