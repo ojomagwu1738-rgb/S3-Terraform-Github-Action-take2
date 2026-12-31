@@ -9,7 +9,6 @@ terraform {
 
 provider "aws" {
   region = var.region
-  s3_use_path_style = true
 }
 
 resource "aws_s3_bucket" "main" {
@@ -19,4 +18,10 @@ resource "aws_s3_bucket" "main" {
     Name        = "${var.bucket}-${var.Environment}"
     Environment = var.Environment
      }
+}
 
+terraform {
+  backend "s3" {
+    
+  }
+}
