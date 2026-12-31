@@ -29,7 +29,7 @@ jobs:
         env:
           BACKEND: ${{secrets.BACKEND_DEV}}
           TFVARS: ${{secrets.TFVARS_DEV}}
-        run: 
+        run: |
           echo "$BACKEND" > backend-dev.tfbackend
           echo "$TFVARS" > dev.tfvars
 
