@@ -30,8 +30,8 @@ jobs:
           BACKEND: ${{secrets.BACKEND_DEV}}
           TFVARS: ${{secrets.TFVARS_DEV}}
         run: 
-          echo "$BACKEND" > backend-dev.tfbackend
-          echo "$TFVARS" > dev.tfvars
+          echo "$BACKEND_DEV" > backend-dev.tfbackend
+          echo "$TFVARS_DEV" > dev.tfvars
 
       - name: Terraform init
         run: terraform init -backend-config=backend-dev.tfbackend
