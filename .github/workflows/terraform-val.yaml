@@ -10,16 +10,9 @@ on:
 jobs:
   terraform:
     runs-on: ubuntu-latest
-    services:
-      floci:
-        image: floci/floci:latest
-        ports:
-          - 4566:4566
     env:
-      AWS_ENDPOINT_URL: http://localhost:4566
-      AWS_ACCESS_KEY_ID: test
-      AWS_SECRET_ACCESS_KEY: test
-      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+      AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
     defaults:
       run:
         working-directory: S3
@@ -32,11 +25,14 @@ jobs:
         with:
           terraform_version: 1.12.2
 
-      - name: Accessing backend
+      - name: Accessing backend and variables
         env:
           BACKEND: ${{secrets.BACKEND_PROD}}
-        run: echo "$BACKEND" > backend-prod.tfbackend
-
+          TFVARS: ${{secrets.TFVARS_PROD}}
+        run: |
+          echo "$BACKEND" > backend-prod.tfbackend
+          echo "$TFVARS" > prod.tfvars
+        
       - name: Terraform init
         run: terraform init -backend-config=backend-prod.tfbackend
 

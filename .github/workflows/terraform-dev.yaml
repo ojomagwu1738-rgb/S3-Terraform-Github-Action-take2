@@ -13,7 +13,6 @@ jobs:
     env:
       AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
       AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
-      AWS_REGION: ${{secrets.AWS_REGION}}
     defaults:
       run:
         working-directory: S3
@@ -30,12 +29,12 @@ jobs:
         env:
           BACKEND: ${{secrets.BACKEND_DEV}}
           TFVARS: ${{secrets.TFVARS_DEV}}
-        run: 
+        run: |
           echo "$BACKEND" > backend-dev.tfbackend
           echo "$TFVARS" > dev.tfvars
 
       - name: Terraform init
-        run: terraform init -reconfigure -backend-config=backend-dev.tfbackend
+        run: terraform init -backend-config=backend-dev.tfbackend
 
       - name: Terraform plan
         run: terraform plan -var-file=dev.tfvars 
